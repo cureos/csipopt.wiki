@@ -1,7 +1,7 @@
 Welcome to the _csipopt_ wiki!
 
 ## Wiki pages
-* [[Building-the-csipopt-library]]
+* [[Building the csipopt library]]
 
 ## Other links
 * [csipopt homepage on Google Code](http://code.google.com/p/csipopt/)
