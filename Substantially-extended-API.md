@@ -10,7 +10,7 @@ The recently released Silverlight version 5 supports P/Invoke, and with the rece
 The same strict rules do not seem to apply to the regular .NET runtime. On the other hand, the .NET runtime has no problem with the addition of this attribute either. Therefore, to enable maximum portability, it is recommended that all callback function implementations are decorated with the `AllowReversePInvokeCalls` attribute.
 
 ## Example usage
-### Preferred approach: using subclassing
+###  Preferred approach: using subclassing
 The improved `IpoptProblem` class is focused on facilitating sub-classing. The [HS071](https://github.com/cureos/csipopt/blob/master/nlp/HS071.cs) class in the code samples illustrates how this sub-classing can be managed:
 
 1. The subclass constructor calls the protected base class constructor to define number of variables, constraints, bounds, etc. It is also possible to specify whether an exact Hessian or a Hessian approximation should be applied, and whether there should be a callback from the optimizer to an intermediate function after each iteration step for reporting and potentially manual intervention of the optimization.
@@ -28,5 +28,14 @@ An example of this approach is given in the setting up and execution of the Rose
 2. If required, further configure the problem using e.g. `IpoptAdapter.AddIpoptStrOption`, `IpoptAdapter.AddIpoptNumOption`, `IpoptAdapter.SetIpoptProblemScaling`. The problem pointer is used as input to all these methods.
 3. Request that the problem be solved by calling `IpoptAdapter.IpoptSolve`.
 
-### No longer recommended: using managed callback functions
-For backwards compatibility, I have maintained the original approach where the Ipopt problem was set up using managed callback functions. The delegates corresponding to these managed callback functions are now located in the _Public Delegates_ section of the [IpoptProblem.cs](https://github.com/cureos/csipopt/blob/master/src/IpoptProblem.cs) file.
+In the native callback functions, the last argument is designated for arbitrary user data and is primarily provided to match the signature of the C interface. I have not been able to identify a convenient approach for making use of this argument, and normally I simply pass the `IntPtr.Zero` parameter in this argument. If there is a need for state information in the optimization, the recommended approach is to subclass `IpoptProblem` and maintain the state information within the instantiated object.
+
+### Using managed callback functions
+For backwards compatibility, I have maintained the original approach where the Ipopt problem is set up using managed callback functions. There is a slight overhead using this approach, since the managed callback functions are called via native callback implementations. The delegates corresponding to these managed callback functions are now located in the _Public delegates_ section of the [IpoptProblem.cs](https://github.com/cureos/csipopt/blob/master/src/IpoptProblem.cs) file.
+
+Examples where this approach is still used are given in the small example programs in various languages: [C#](https://github.com/cureos/csipopt/blob/master/nlp/Program.cs), [VB.NET](https://github.com/cureos/csipopt/blob/master/nlp/Program.vb) and [F#](https://github.com/cureos/csipopt/blob/master/nlp/Program.fs).
+
+The base class `IpoptProblem` is instantiated using the managed callback function constructor. Once the problem has been instantiated, the usage is the same as in the subclassing approach. 
+
+### Base class instantiation using native callback functions
+I have also implemented an `IpoptProblem` constructor for native callback functions, see the _Constructors_ section of the [IpoptProblem.cs](https://github.com/cureos/csipopt/blob/master/src/IpoptProblem.cs) file. The usage approach is the same as when instantiating the `IpoptProblem` base class using managed callback functions. There is no 
