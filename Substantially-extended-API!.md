@@ -1,0 +1,7 @@
+## Background
+In recent developments of the csipopt project, I have been able to remove the unsafe directive requirement. This has lead to a number of desirable side effects:
+
+* csipopt can be executed within a Silverlight 5 application, provided the security level is elevated trust and the application runs in so-called out-of-browser mode. The native Ipopt DLL:s also need to be located in a folder specified in the PATH environment variable.
+* It is considerably more convenient to access the native C interface methods directly from C#, circumventing the need for an Ipopt class wrapper. To facilitate this approach, I have moved all P/Invoke methods accessing the native Ipopt DLL to a separate static class IpoptAdapter and made the methods public.
+* BREAKING CHANGE: The class wrapper Ipopt has been renamed to IpoptProblem. The public API is intact, but the class is no longer sealed, and it has been refactored to facilitate subclassing. With this modification, it is now possible to set up an optimization problem either by initializing the IpoptProblem base class and appoint the relevant callback functions, or by subclassing IpoptProblem and override dummy callback functions defined in the base class.
+
