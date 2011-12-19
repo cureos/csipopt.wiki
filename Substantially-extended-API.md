@@ -5,10 +5,12 @@ In recent developments of the csipopt project, I have been able to remove the `u
 * It is considerably more convenient to access the native C interface methods directly from C#, circumventing the need for an `Ipopt` class wrapper. To facilitate this approach, I have moved all P/Invoke methods accessing the native Ipopt DLL to a separate static class `IpoptAdapter` and made the methods public.
 * BREAKING CHANGE: The class wrapper `Ipopt` has been renamed to `IpoptProblem`. The public API is intact, but the class is no longer sealed, and it has been refactored to facilitate subclassing. With this modification, it is now possible to set up an optimization problem either by initializing the `IpoptProblem` base class and appoint the relevant callback functions, or by subclassing `IpoptProblem` and override dummy callback functions defined in the base class.
 
-## Preferred: Example using subclassing
+## Example usage
+### Preferred approach: using subclassing
 The improved `IpoptProblem` class is focused on facilitating sub-classing. The [HS071](https://github.com/cureos/csipopt/blob/master/nlp/HS071.cs) class in the code samples illustrates how this sub-classing can be managed:
 
 1. The subclass constructor calls the protected base class constructor to define number of variables, constraints, bounds, etc. It is also possible to specify whether an exact Hessian or a Hessian approximation should be applied, and whether there should be a callback from the optimizer to an intermediate function after each iteration step for reporting and potentially manual intervention of the optimization.
 2. The subclass overrides the following base class methods: `eval_f`, `eval_g`, `eval_grad_f`, `eval_jac_g` and (optionally) `eval_h`. The Hessian evaluation method `eval_h` need only be implemented if exact Hessian evaluation is requested.
 3. If intermediate callback has been requested in the constructor, the base class method `intermediate` also has to be overridden by the subclass.
 
+Access of the implemented sub-class is illustrated in [MainClass](https://github.com/cureos/csipopt/blob/master/Cureos.Numerics/hs071_cs/MainClass.cs) in the hs071_cs example in the VS 2010 solution. Simply instantiate the subclassed problem, configure it if required for example using the `AddOption` and `SetScaling` methods, and request the Ipopt engine to solve the problem by calling the `SolveProblem` method. To ensure that resources are cleaned up sufficiently, the class can be initialized inside a `using` statement.
