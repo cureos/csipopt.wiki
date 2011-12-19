@@ -2,6 +2,7 @@ Welcome to the _csipopt_ wiki!
 
 ## Wiki pages
 * [[Building the csipopt library]]
+* [[Substantially extended API]]
 
 ## Other links
 * [csipopt homepage on Google Code](http://code.google.com/p/csipopt/)
