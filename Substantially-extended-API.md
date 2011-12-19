@@ -9,5 +9,6 @@ In recent developments of the csipopt project, I have been able to remove the `u
 The improved `IpoptProblem` class is focused on facilitating sub-classing. The [HS071](https://github.com/cureos/csipopt/blob/master/nlp/HS071.cs) class in the code samples illustrates how this sub-classing can be managed:
 
 1. The subclass constructor calls the protected base class constructor to define number of variables, constraints, bounds, etc. It is also possible to specify whether an exact Hessian or a Hessian approximation should be applied, and whether there should be a callback from the optimizer to an intermediate function after each iteration step for reporting and potentially manual intervention of the optimization.
-2. The subclass overrides the following base class methods: eval_f, eval_g, eval_grad_f, eval_jac_g and (optionally) eval_h. The Hessian evaluation method eval_h need only be implemented if exact Hessian evaluation is requested.
+2. The subclass overrides the following base class methods: `eval_f`, `eval_g`, `eval_grad_f`, `eval_jac_g` and (optionally) `eval_h`. The Hessian evaluation method `eval_h` need only be implemented if exact Hessian evaluation is requested.
+3. If intermediate callback has been requested in the constructor, the base class method `intermediate` also has to be overridden by the subclass.
 
