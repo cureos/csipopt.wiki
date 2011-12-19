@@ -1,4 +1,3 @@
-## Background
 In recent developments of the csipopt project, I have been able to remove the `unsafe` directive requirement. This has lead to a number of desirable side effects:
 
 * csipopt can be executed within a Silverlight 5 application, provided the security level is elevated trust and the application runs in so-called out-of-browser mode. The native Ipopt DLL:s also need to be located in a folder specified in the `PATH` environment variable.
