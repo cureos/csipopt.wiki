@@ -25,6 +25,8 @@ The basis for invoking Ipopt from C# (or any managed language) code has been the
 An example of this approach is given in the setting up and execution of the Rosenbrock Post Office example in the latter part of the `StartOptButton_Click` method in [this](https://github.com/cureos/csipopt/blob/master/Cureos.Numerics/hs071_sl/MainPage.xaml.cs) file.
 
 1. First, call the `IpoptAdapter.CreateIpoptProblem` to define number of variables, constraints, etc., and to appoint the callback function implementations. The `CreateIpoptProblem` method will return a handle to the Ipopt problem.
-2. If required, further configure the problem using e.g. IpoptAdapter.AddIpoptStrOption, IpoptAdapter.AddIpoptNumOption, IpoptAdapter.SetIpoptProblemScaling. The problem pointer is used as input to all these methods.
-3. Request that the problem be solved by calling IpoptAdapter.IpoptSolve.
+2. If required, further configure the problem using e.g. `IpoptAdapter.AddIpoptStrOption`, `IpoptAdapter.AddIpoptNumOption`, `IpoptAdapter.SetIpoptProblemScaling`. The problem pointer is used as input to all these methods.
+3. Request that the problem be solved by calling `IpoptAdapter.IpoptSolve`.
 
+### No longer recommended: using managed callback functions
+For backwards compatibility, I have maintained the original approach where the Ipopt problem was set up using managed callback functions. The delegates corresponding to these managed callback functions are now located in the _Public Delegates_ section of the [IpoptProblem.cs](https://github.com/cureos/csipopt/blob/master/src/IpoptProblem.cs) file.
