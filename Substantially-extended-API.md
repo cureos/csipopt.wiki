@@ -5,6 +5,10 @@ In recent developments of the csipopt project, I have been able to remove the `u
 * It is considerably more convenient to access the native C interface methods directly from C#, circumventing the need for an `Ipopt` class wrapper. To facilitate this approach, I have moved all P/Invoke methods accessing the native Ipopt DLL to a separate static class `IpoptAdapter` and made the methods public.
 * BREAKING CHANGE: The class wrapper `Ipopt` has been renamed to `IpoptProblem`. The public API is intact, but the class is no longer sealed, and it has been refactored to facilitate subclassing. With this modification, it is now possible to set up an optimization problem either by initializing the `IpoptProblem` base class and appoint the relevant callback functions, or by subclassing `IpoptProblem` and override dummy callback functions defined in the base class.
 
+## Silverlight compatibility
+The recently released Silverlight version 5 supports P/Invoke, and with the recent removal of the `unsafe` directive requirement in csipopt it has become possible to invoke Ipopt even from (elevated-trust, running out-of-browser) Silverlight code. However, to meet all requirements of the Silverlight security rules, it was necessary to add the `AllowReversePInvokeCalls` attribute to all methods that are to be called back from the native Ipopt code, i.e. function, constraint evaluation etc. An example of this can be seen in [this](https://github.com/cureos/csipopt/blob/master/nlp/RosenbrockPostOffice.cs) implementation.  
+The same strict rules do not seem to apply to the regular .NET runtime. On the other hand, the .NET runtime has no problem with the addition of this attribute either. Therefore, to enable maximum portability, it is recommended that all callback function implementations are decorated with the `AllowReversePInvokeCalls` attribute.
+
 ## Example usage
 ### Preferred approach: using subclassing
 The improved `IpoptProblem` class is focused on facilitating sub-classing. The [HS071](https://github.com/cureos/csipopt/blob/master/nlp/HS071.cs) class in the code samples illustrates how this sub-classing can be managed:
