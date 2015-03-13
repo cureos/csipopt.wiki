@@ -5,7 +5,6 @@ Welcome to the _csipopt_ wiki!
 * [[Substantially extended API]]
 
 ## Other links
-* [csipopt homepage on Google Code](http://code.google.com/p/csipopt/)
 * [csipopt on Google Groups](http://groups.google.com/group/csipopt/)
 * [Ipopt homepage](https://projects.coin-or.org/Ipopt)
 * [Ipopt mailing list archives](http://list.coin-or.org/pipermail/ipopt/)
